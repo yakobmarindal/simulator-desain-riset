@@ -92,11 +92,24 @@
   --color-surface-elevated: #182235;
   --color-surface-subtle: #0F1624;
   --color-surface-glass: rgba(17, 24, 39, 0.72);
+  --color-header-bg-fallback: #0B101B;
+  --color-header-bg: rgba(11, 16, 27, 0.88);
 
   --color-accent-primary: #38BDF8;
   --color-accent-primary-soft: rgba(56, 189, 248, 0.14);
+  --color-accent-text: #7DD3FC;
   --color-accent-secondary: #F59E0B;
   --color-accent-secondary-soft: rgba(245, 158, 11, 0.14);
+  --color-accent-amber-text: #FCD34D;
+
+  /* Hero SVG opaque node & connector tokens */
+  --color-hero-canvas-bg: #0F1624;
+  --color-hero-node-r-bg: #14253B;
+  --color-hero-node-r-text: #7DD3FC;
+  --color-hero-node-x-bg: #2B1F11;
+  --color-hero-node-x-text: #FCD34D;
+  --color-hero-connector-primary: #38BDF8;
+  --color-hero-connector-secondary: #94A3B8;
 
   --color-text-primary: #F1F5F9;
   --color-text-secondary: #CBD5E1;
@@ -141,11 +154,24 @@
   --color-surface-elevated: #F1EDE4;
   --color-surface-subtle: #F3EFE7;
   --color-surface-glass: rgba(255, 255, 255, 0.82);
+  --color-header-bg-fallback: #F8F6F1;
+  --color-header-bg: rgba(248, 246, 241, 0.90);
 
   --color-accent-primary: #1D4ED8;
   --color-accent-primary-soft: rgba(29, 78, 216, 0.1);
+  --color-accent-text: #1E40AF;
   --color-accent-secondary: #B45309;
   --color-accent-secondary-soft: rgba(180, 83, 9, 0.11);
+  --color-accent-amber-text: #92400E;
+
+  /* Hero SVG opaque node & connector tokens */
+  --color-hero-canvas-bg: #FFFFFF;
+  --color-hero-node-r-bg: #DBEAFE;
+  --color-hero-node-r-text: #1E3A8A;
+  --color-hero-node-x-bg: #FEF3C7;
+  --color-hero-node-x-text: #92400E;
+  --color-hero-connector-primary: #1D4ED8;
+  --color-hero-connector-secondary: #57534E;
 
   --color-text-primary: #1C1917;
   --color-text-secondary: #44403C;
@@ -206,11 +232,24 @@
     --color-surface-elevated: #F1EDE4;
     --color-surface-subtle: #F3EFE7;
     --color-surface-glass: #FFFFFF;
+    --color-header-bg-fallback: #FFFFFF;
+    --color-header-bg: #FFFFFF;
 
     --color-accent-primary: #1D4ED8;
     --color-accent-primary-soft: rgba(29, 78, 216, 0.08);
+    --color-accent-text: #1E3A8A;
     --color-accent-secondary: #B45309;
     --color-accent-secondary-soft: rgba(180, 83, 9, 0.08);
+    --color-accent-amber-text: #92400E;
+
+    /* Hero SVG opaque node & connector tokens for Print */
+    --color-hero-canvas-bg: #FFFFFF;
+    --color-hero-node-r-bg: #EFF6FF;
+    --color-hero-node-r-text: #1E3A8A;
+    --color-hero-node-x-bg: #FFFBEB;
+    --color-hero-node-x-text: #92400E;
+    --color-hero-connector-primary: #1D4ED8;
+    --color-hero-connector-secondary: #4B5563;
 
     --color-text-primary: #111827;
     --color-text-secondary: #374151;

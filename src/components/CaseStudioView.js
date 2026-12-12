@@ -9,7 +9,6 @@ import { getReferencesByIds } from '../logic/references.js';
 import {
   clearAndAppend,
   createCaseIconSvg,
-  createUiIconSvg,
   el
 } from './domHelpers.js';
 
@@ -355,15 +354,13 @@ export function createCaseStudioView({
                     documentObj,
                     'a',
                     {
-                      className: 'apa-doi-link',
+                      className: 'apa-doi-link no-print',
                       href: ref.doi,
                       target: '_blank',
-                      rel: 'noopener noreferrer'
+                      rel: 'noopener noreferrer',
+                      'aria-label': `${t('ui.explorer.openDoiLink')}: ${ref.doi} (${t('ui.a11y.externalLinkNewTab')})`
                     },
-                    [
-                      el(documentObj, 'span', { textContent: ref.doi }),
-                      createUiIconSvg(documentObj, 'external', 12)
-                    ]
+                    [el(documentObj, 'span', { textContent: t('ui.explorer.openDoiLink') })]
                   )
                 );
               }

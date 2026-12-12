@@ -983,6 +983,7 @@ const enDictionary = {
       designAssumptionsHeading: 'Key Design Assumptions',
       designContextNoteHeading: 'Methodological Context Note',
       doiLinkLabel: 'DOI Link',
+      openDoiLink: 'Open DOI link ↗',
       noDoiLabel: 'Book / non-DOI source',
       legendHeading: 'Symbol Legend & Variable Separation',
       gapLabel: 'No intervention during this interval',

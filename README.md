@@ -4,7 +4,9 @@
 
 Media pembelajaran interaktif metodologi penelitian psikologi kuantitatif berbasis peramban (*100% client-side, zero-tracking*) untuk mengeksplorasi sembilan desain eksperimen dalam notasi Campbell–Stanley, memetakan profil delapan ancaman validitas internal, berlatih melalui empat studi kasus, dan menyusun lembar rancangan riset siap cetak A4.
 
-- **Target URL Deployment**: `https://simulator-desain-riset.netlify.app` *(target rilis yang ditetapkan; sinkronisasi GitHub dan Netlify belum dilakukan pada rilis dokumentasi lokal ini sehingga ketersediaan publik bergantung pada proses rilis selanjutnya)*
+- **Status Publik**: **Live** — [https://simulator-desain-riset.netlify.app](https://simulator-desain-riset.netlify.app) *(terverifikasi dapat diakses HTTP `200` dari deployment produksi sebelumnya)*
+- **Repositori GitHub**: [https://github.com/yakobmarindal/simulator-desain-riset](https://github.com/yakobmarindal/simulator-desain-riset)
+- **Status Pembaruan Commit #5**: Tiga pemolesan visual (Hero SVG, tautan DOI, dan Sticky Header) telah diimplementasikan dan diverifikasi secara lokal pada cabang `main`, serta **belum di-push ke GitHub maupun otomatis diperbarui di deployment Netlify live** hingga sinkronisasi dan rilis berikutnya dilakukan.
 
 ---
 
@@ -38,7 +40,8 @@ Proyek ini menempati posisi ketiga dalam rangkaian portofolio **YM** (`Yakob Yen
 Seluruh antarmuka dibangun di atas sistem token [src/styles/tokens.css](src/styles/tokens.css) dan stylesheet [src/styles/main.css](src/styles/main.css) tanpa framework UI maupun library visualisasi pihak ketiga:
 
 - **Tema Ganda Terpadu**: **Dark Obsidian** (`#0B101B`, `#111827`, aksen `#38BDF8` & `#F59E0B`) sebagai tema bawaan, serta **Light Warm Alabaster** (`#F8F6F1`, aksen `#1D4ED8` & `#B45309`) yang juga menjadi pijakan mode cetak.
-- **Editorial Bento Grid & Vektor Lokal**: Tata letak Bento asimetris dengan ilustrasi geometris SVG dan diagram notasi Campbell–Stanley yang dirender murni melalui `document.createElementNS('http://www.w3.org/2000/svg', ...)`.
+- **Floating Sticky Header Glassmorphic**: Header mengambang dengan latar fallback opak dan peningkatan opasitas glassmorphic responsif tema (`rgba(11, 16, 27, 0.88)` Dark / `rgba(248, 246, 241, 0.90)` Light) disertai `backdrop-filter: blur(16px)` untuk menjaga keterbacaan navigasi saat halaman digulir.
+- **Editorial Bento Grid & Vektor Lokal**: Tata letak Bento asimetris dengan ilustrasi geometris Hero SVG berlapis empat (konektor di bawah node opak `R / NR`, `O1–O4`, `X` sehingga jalur tidak menembus huruf) dan diagram notasi Campbell–Stanley yang dirender murni melalui `document.createElementNS('http://www.w3.org/2000/svg', ...)`.
 - **Tipografi Sistem Lokal**: Peran visual *Editorial Serif*, *Geometric Sans*, dan *Monospace* memakai *system font stack* tanpa mengunduh font eksternal atau CDN.
 - **Motion FX Kondisional** ([src/components/motionFx.js](src/components/motionFx.js)): Efek *spotlight*, kemiringan 3D halus (*tilt*), dan pergeseran tombol utama (*magnetic*) hanya aktif ketika perangkat mendukung `pointer: fine` dan `prefers-reduced-motion` tidak aktif (dengan *ripple* sentuh ringan untuk `pointer: coarse`). Optimasi transisi menggunakan properti gerak terukur; pencapaian frame rate 60 FPS tidak diklaim karena belum diukur memakai profiler frame-time.
 - **Audio Sintetis Lokal** ([src/logic/tactileAudio.js](src/logic/tactileAudio.js)): Menyediakan empat profil audio sintetis (`select`, `controlled`, `warning`, `toggle`) menggunakan `OscillatorNode` dan `GainNode` Web Audio API lokal tanpa berkas audio eksternal. Status bawaan adalah **MATI (`Suara: Mati`)**, baru menginisialisasi `AudioContext` setelah tindakan klik eksplisit pengguna, dan merupakan umpan balik audio sintetis (bukan getaran fisik/haptik perangkat).
@@ -53,7 +56,7 @@ Seluruh antarmuka dibangun di atas sistem token [src/styles/tokens.css](src/styl
      - *Kuasi-Eksperimen (`quasi-experimental`)*: Desain Kelompok Kontrol Nonekuivalen (`nonequivalent-control-group`), Desain Seri Waktu Terinterupsi (`interrupted-time-series`), dan Desain Terimbang-Balik (`counterbalanced-design`).
      - *Eksperimen Murni (`true-experimental`)*: Desain Kelompok Kontrol Pretest–Posttest Acak (`pretest-posttest-control`), Desain Kelompok Kontrol Posttest Saja Acak (`posttest-only-control`), dan Desain Empat Kelompok Solomon (`solomon-four-group`).
    - Menyajikan kanvas diagram notasi Campbell–Stanley (`R`, `NR`, `X`, `O`) dengan interaksi klik & keyboard, tooltip edukatif, serta tombol **Putar Alur Kausal** yang mengikuti struktur `notationRows` aktual tiap desain.
-   - Menampilkan ringkasan kategoris dan analisis mendalam untuk **8 ancaman validitas internal** (*History*, *Maturation*, *Testing*, *Instrumentation*, *Statistical Regression*, *Selection*, *Attrition*, dan *Selection–Maturation Interaction*) menggunakan label status **`Terkendali`**, **`Kondisional` (`Bersyarat`)**, atau **`Rentan`**—bukan skor validitas numerik—lengkap dengan rasional metodologis, asumsi, kondisi pengubah, dan daftar referensi APA 7 terkait desain.
+   - Menampilkan ringkasan kategoris dan analisis mendalam untuk **8 ancaman validitas internal** (*History*, *Maturation*, *Testing*, *Instrumentation*, *Statistical Regression*, *Selection*, *Attrition*, dan *Selection–Maturation Interaction*) menggunakan label status **`Terkendali`**, **`Kondisional` (`Bersyarat`)**, atau **`Rentan`**—bukan skor validitas numerik—lengkap dengan rasional metodologis, asumsi, kondisi pengubah, dan daftar referensi APA 7 utuh dengan tautan aksi terpisah (`Buka tautan DOI ↗` / `Open DOI link ↗`, disembunyikan saat cetak agar DOI tercetak satu kali sesuai sitasi kanonis).
 2. **Komparasi** ([src/components/CompareView.js](src/components/CompareView.js))
    - Membandingkan dua desain secara berdampingan lengkap dengan tombol tukar Desain A ↔ B, diagram notasi SVG ganda, tabel perbandingan 8 ancaman langsung dari `compareDesigns()`, serta perbedaan asumsi antar-desain.
    - Menegaskan bahwa keunggulan satu desain pada ancaman tertentu tidak menghasilkan peringkat universal desain penelitian maupun skor validitas agregat.
@@ -114,27 +117,35 @@ simulator-desain-riset/
 
 ## Pengujian & Jaminan Kualitas
 
-Ringkasan QA membedakan **verifikasi ulang pada Commit #4** (untuk memastikan dokumentasi tidak menimbulkan regresi kode maupun build) dari **hasil audit historis Commit #3 (`2b75179`)** sebagaimana tercatat pada riwayat repositori dan laporan QA Commit #3.
+Ringkasan QA membedakan **verifikasi otomatis & Chrome Headless CDP lokal pada Commit #5** dari **status rilis produksi yang sudah live di Netlify**.
 
-### 1. Verifikasi Ulang Commit #4 (Aktual pada Kode & Build Saat Ini)
+### 1. Pengujian Otomatis & Build Produksi Lokal (Commit #5)
 
 | Pemeriksaan | Perintah | Hasil Aktual | Catatan |
 |---|---|---|---|
-| Unit & Integration Test | `node --test` (`npm test`) | `54/54` lulus, `0` gagal, `0` skipped | Tersebar pada `11` berkas `*.test.js` (`suites 0` karena memakai deklarasi `test()` tingkat atas); [uiIntegration.test.js](src/logic/uiIntegration.test.js) memakai **Mock DOM anti-`innerHTML`**, bukan peramban nyata |
-| Production Build | `npm run build` | Exit `0`, Vite `8.4.2`, `26` modul ditransformasi, `0` warning, `0` error | Menghasilkan `dist/index.html` (`1.83 kB`), CSS (`30.82 kB`), JS (`255.84 kB`) |
+| Unit & Integration Test | `node --test` (`npm test`) | `57/57` lulus, `0` gagal, `0` skipped | Tersebar pada `11` berkas `*.test.js` (`suites 0` karena memakai deklarasi `test()` tingkat atas); [uiIntegration.test.js](src/logic/uiIntegration.test.js) memakai **Mock DOM anti-`innerHTML`**, termasuk uji regresi Hero SVG, deduplikasi DOI, dan Sticky Header |
+| Production Build | `npm run build` | Exit `0`, Vite `8.4.2`, `26` modul ditransformasi, `0` warning, `0` error | Menghasilkan `dist/index.html` (`1.83 kB`), CSS (`32.11 kB`), JS (`256.46 kB`) |
 
-### 2. Hasil Audit Historis Commit #3 (`2b75179`, Tercatat & Belum Diubah Sejak Commit #3)
+### 2. Verifikasi Visual, Aksesibilitas, Responsif, & Cetak A4 (Chrome Headless CDP Lokal Commit #5)
 
-Tidak ada berkas `src/`, `index.html`, atau konfigurasi build yang diubah setelah Commit #3 (`2b75179`). Pemeriksaan berikut mencatat hasil audit historis Commit #3 terhadap bundel produksi `dist/`:
+Pemeriksaan dijalankan langsung terhadap bundel produksi `dist/` terbaru melalui `Chrome/158.0.8127.108` (`--headless=new`, `vite preview` lokal):
 
 - **Privacy Audit ([src/logic/privacy.test.js](src/logic/privacy.test.js))**: Pemindaian dinamis seluruh file produksi non-test di `src/`, [index.html](index.html), [vite.config.js](vite.config.js), dan [package.json](package.json) mencatat `0` `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`document.write`, `0` storage persisten, `0` network API terlarang, `0` aset eksternal, serta isolasi penuh payload Share.
-- **Accessibility Contrast Audit (Chrome Headless CDP)**:
+- **Pemolesan Visual Commit #5 (CDP + Inspeksi Visual Screenshot)**:
+  - **Hero SVG**: Urutan 4 layer (`bg` → `connectors` → `nodes` → `labels`), fill opak 100% pada node `X` dan `R / NR` (garis konektor tidak menembus huruf), seluruh label lulus `>= 4.5:1` (`9.28–14.53:1` Dark, `6.37–14.97:1` Light, `6.84–15.18:1` Print) dan seluruh konektor `>= 6.70:1`.
+  - **Panel Referensi DOI**: Sitasi `ref.apa7` tampil utuh tanpa duplikasi URL DOI di `ExplorerView` maupun `CaseStudioView` (`ID`: `Buka tautan DOI ↗`, `EN`: `Open DOI link ↗`), referensi buku tanpa DOI tidak menghasilkan tautan kosong, dan `.apa-doi-link` tersembunyi (`display: none`) saat emulasi `@media print`.
+  - **Floating Sticky Header**: Terukur `rgba(11, 16, 27, 0.88)` (Dark) dan `rgba(248, 246, 241, 0.90)` (Light) dengan `backdrop-filter: blur(16px)` saat digulir (`scrollY: 420`), fallback opak pada peramban tanpa `backdrop-filter`, serta `0` overflow pada desktop (`1280px`) dan mobile (`375px`).
+- **Accessibility Contrast Audit Penuh (CDP)**:
   - **Dark Obsidian**: `865/865` elemen dalam cakupan audit lulus (`0` gagal, `0` tidak terukur) — teks normal terendah `5.78:1`, teks besar `16.19:1`, komponen nonteks `3.17:1`.
   - **Light Warm Alabaster**: `865/865` elemen dalam cakupan audit lulus (`0` gagal, `0` tidak terukur) — teks normal terendah `4.80:1`, teks besar `17.25:1`, komponen nonteks `3.20:1`.
   - *Catatan*: Hasil tersebut mengukur kontras numerik elemen antarmuka yang tercakup dalam audit DOM, dan tidak otomatis menggantikan audit penuh seluruh kriteria non-kontras WCAG 2.1 AA.
-- **Responsive Audit (Chrome Headless CDP)**: `64/64` kombinasi (`320px`, `375px`, `768px`, `1280px` × 4 ruang kerja × panel Share tertutup/terbuka × Dark/Light) dilaporkan lulus dengan `0` *horizontal overflow* dan `0` overlap antar-kontrol yang mengganggu penggunaan.
-- **Runtime & Network (Chrome Headless CDP)**: Dijalankan pada `Chrome/158.0.8127.108` (`--headless=new`) terhadap *preview server* lokal `dist/` (`vite preview`), mencatat `3` request lokal (untuk memuat dokumen/bundel lokal aplikasi dan favicon SVG inline), `0` external request, `0` failed request, `0` console error, dan `0` uncaught exception.
-- **A4 PDF Print Verification (`Page.printToPDF` via CDP)**: `4/4` skenario cetak aktual (1: ID + Dark + Share terbuka; 2: EN + Dark + Share terbuka; 3: ID + Light + draf penuh + Solomon Four-Group; 4: EN + Light + draf penuh + Interrupted Time-Series) menghasilkan masing-masing **2 halaman A4 portrait** (`594.96 × 841.92 pt`), `0` halaman kosong, `0` kebocoran header global/navigasi/panel Share, dengan pemeriksaan ekstraksi teks dan tinjauan visual halaman pada berkas scratch Commit #3. *(Berkas PDF uji sementara Commit #3 disimpan di luar repositori sehingga tidak menjadi bagian berkas yang di-commit ke Git).*
+- **Responsive Audit & Runtime/Network (CDP)**: `64/64` kombinasi (`320px`, `375px`, `768px`, `1280px` × 4 ruang kerja × panel Share tertutup/terbuka × Dark/Light) lulus dengan `0` *horizontal overflow* dan `0` overlap antar-kontrol; runtime mencatat `3` request lokal, `0` external request, `0` failed request, `0` console error, dan `0` uncaught exception.
+- **A4 PDF Print Verification (`Page.printToPDF` via CDP)**: `4/4` skenario cetak aktual (1: ID + Dark + Share terbuka; 2: EN + Dark + Share terbuka; 3: ID + Light + draf penuh + Solomon Four-Group; 4: EN + Light + draf penuh + Interrupted Time-Series) menghasilkan masing-masing **2 halaman A4 portrait** (`594.96 × 841.92 pt`), `0` halaman kosong, `0` kebocoran header global/navigasi/panel Share, dan lulus ekstraksi teks lengkap. *(Artefak PDF & screenshot uji disimpan di direktori scratch di luar repositori Git).*
+
+### 3. Status Produksi Live & Verifikasi Audio
+
+- **Akses Publik Live**: URL `https://simulator-desain-riset.netlify.app` telah diverifikasi aktif (`HTTP 200`, judul produk sesuai) dan terhubung ke repositori `https://github.com/yakobmarindal/simulator-desain-riset`. Pengujian interaksi empat ruang kerja dan cetak PDF A4 produksi dilaporkan dilakukan pada situs live sebelum Commit #5, sedangkan pembaruan visual Commit #5 masih menunggu push dan deployment berikutnya.
+- **Status Pengujian Web Audio API**: Pengujian otomatis & CDP lokal memverifikasi bahwa (1) `AudioContext` tetap mati saat muat awal dan hanya dibuat lewat klik pengguna, (2) `OscillatorNode` serta `GainNode` dijalankan untuk 4 profil audio sintetis, dan (3) jalur sinyal diarahkan ke `destination` pada adapter lokal. Observasi audibilitas fisik lewat rekaman audio loopback belum tersedia sebagai artefak lokal untuk diverifikasi ulang di lingkungan headless.
 
 ---
 
@@ -153,7 +164,7 @@ Tidak ada berkas `src/`, `index.html`, atau konfigurasi build yang diubah setela
 2. **Dialog native OS Web Share API**: Jalur `navigator.share` diverifikasi menggunakan injeksi *mock* (termasuk penanganan `AbortError` dan kegagalan umum) karena dialog berbagi sistem operasi native tidak tersedia di Chrome Headless.
 3. **Fallback `execCommand('copy')`**: Jalur fallback penyalinan (membuat `<textarea readonly>`, menyeleksi teks, lalu membersihkannya dari DOM) teruji berhasil di lingkungan mock Node, namun pada sesi Chrome Headless terisolasi ketika `navigator.clipboard` dinonaktifkan paksa, `document.execCommand('copy')` mengembalikan `false` dan memicu pesan fallback penyalinan manual.
 4. **Pengukuran 60 FPS**: Animasi dan efek kursor didesain dengan batasan `pointer: fine` dan `prefers-reduced-motion`, namun belum terdapat trace profiler GPU/frame-time yang membuktikan capaian 60 FPS secara empiris.
-5. **Status Deployment**: Situs target `https://simulator-desain-riset.netlify.app` belum dideploy secara publik; pekerjaan hingga Commit #4 masih berada pada cabang `main` lokal tanpa `git push`.
+5. **Sinkronisasi Deployment Commit #5**: Situs publik `https://simulator-desain-riset.netlify.app` telah **Live** dari deployment sebelumnya, namun tiga perbaikan visual Commit #5 baru tercatat pada cabang `main` lokal dan belum di-push ke GitHub atau dideploy ulang ke Netlify.
 
 > Keterbatasan metode verifikasi di atas tidak otomatis menandakan fitur gagal berfungsi pada peramban desktop normal, namun tetap dicatat secara terbuka agar tidak diklaim sebagai cakupan uji yang sudah sempurna.
 

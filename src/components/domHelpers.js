@@ -253,168 +253,185 @@ export function createHeroIllustrationSvg(doc, titleText, descText) {
     [
       svgEl(doc, 'title', { id: titleId, textContent: titleText }),
       svgEl(doc, 'desc', { id: descId, textContent: descText }),
-      svgEl(doc, 'rect', {
-        x: '8',
-        y: '8',
-        width: '404',
-        height: '194',
-        rx: '14',
-        fill: 'var(--color-surface)',
-        stroke: 'var(--color-border-default)',
-        'stroke-width': '1.2'
-      }),
-      // Grid lines
-      svgEl(doc, 'line', {
-        x1: '24',
-        y1: '105',
-        x2: '396',
-        y2: '105',
-        stroke: 'var(--color-border-subtle)',
-        'stroke-dasharray': '4 4'
-      }),
-      // Assignment node (R / NR)
-      svgEl(doc, 'circle', {
-        cx: '64',
-        cy: '105',
-        r: '24',
-        fill: 'var(--color-accent-primary-soft)',
-        stroke: 'var(--color-accent-primary)',
-        'stroke-width': '2'
-      }),
-      svgEl(doc, 'text', {
-        x: '64',
-        y: '109',
-        'text-anchor': 'middle',
-        fill: 'var(--color-accent-text)',
-        'font-family': 'var(--font-mono)',
-        'font-size': '13',
-        'font-weight': '700',
-        textContent: 'R / NR'
-      }),
-      // Branching paths to experimental & comparison tracks
-      svgEl(doc, 'path', {
-        d: 'M88 96 C118 70, 128 60, 156 60 H352',
-        fill: 'none',
-        stroke: 'var(--color-accent-primary)',
-        'stroke-width': '2'
-      }),
-      svgEl(doc, 'path', {
-        d: 'M88 114 C118 140, 128 150, 156 150 H352',
-        fill: 'none',
-        stroke: 'var(--color-text-muted)',
-        'stroke-width': '1.8',
-        'stroke-dasharray': '5 4'
-      }),
-      // Experimental track: O1 -> X -> O2
-      svgEl(doc, 'circle', {
-        cx: '176',
-        cy: '60',
-        r: '15',
-        fill: 'var(--color-surface-elevated)',
-        stroke: 'var(--color-border-strong)',
-        'stroke-width': '1.5'
-      }),
-      svgEl(doc, 'text', {
-        x: '176',
-        y: '64',
-        'text-anchor': 'middle',
-        fill: 'var(--color-text-primary)',
-        'font-family': 'var(--font-mono)',
-        'font-size': '12',
-        textContent: 'O1'
-      }),
-      svgEl(doc, 'rect', {
-        x: '234',
-        y: '43',
-        width: '40',
-        height: '34',
-        rx: '8',
-        fill: 'var(--color-accent-secondary-soft)',
-        stroke: 'var(--color-accent-secondary)',
-        'stroke-width': '2'
-      }),
-      svgEl(doc, 'text', {
-        x: '254',
-        y: '65',
-        'text-anchor': 'middle',
-        fill: 'var(--color-accent-amber-text)',
-        'font-family': 'var(--font-mono)',
-        'font-size': '14',
-        'font-weight': '700',
-        textContent: 'X'
-      }),
-      svgEl(doc, 'circle', {
-        cx: '332',
-        cy: '60',
-        r: '15',
-        fill: 'var(--color-surface-elevated)',
-        stroke: 'var(--color-accent-primary)',
-        'stroke-width': '2'
-      }),
-      svgEl(doc, 'text', {
-        x: '332',
-        y: '64',
-        'text-anchor': 'middle',
-        fill: 'var(--color-text-primary)',
-        'font-family': 'var(--font-mono)',
-        'font-size': '12',
-        textContent: 'O2'
-      }),
-      // Comparison track: O3 -> gap -> O4
-      svgEl(doc, 'circle', {
-        cx: '176',
-        cy: '150',
-        r: '15',
-        fill: 'var(--color-surface-elevated)',
-        stroke: 'var(--color-border-strong)',
-        'stroke-width': '1.5'
-      }),
-      svgEl(doc, 'text', {
-        x: '176',
-        y: '154',
-        'text-anchor': 'middle',
-        fill: 'var(--color-text-primary)',
-        'font-family': 'var(--font-mono)',
-        'font-size': '12',
-        textContent: 'O3'
-      }),
-      svgEl(doc, 'circle', {
-        cx: '332',
-        cy: '150',
-        r: '15',
-        fill: 'var(--color-surface-elevated)',
-        stroke: 'var(--color-border-strong)',
-        'stroke-width': '1.5'
-      }),
-      svgEl(doc, 'text', {
-        x: '332',
-        y: '154',
-        'text-anchor': 'middle',
-        fill: 'var(--color-text-primary)',
-        'font-family': 'var(--font-mono)',
-        'font-size': '12',
-        textContent: 'O4'
-      }),
-      // Rival external threat arrows (contextual caution)
-      svgEl(doc, 'path', {
-        d: 'M254 18V36',
-        stroke: 'var(--color-status-conditional)',
-        'stroke-width': '1.6',
-        'stroke-dasharray': '3 2'
-      }),
-      svgEl(doc, 'polygon', {
-        points: '250,34 258,34 254,40',
-        fill: 'var(--color-status-conditional)'
-      }),
-      svgEl(doc, 'text', {
-        x: '210',
-        y: '188',
-        'text-anchor': 'middle',
-        fill: 'var(--color-text-muted)',
-        'font-family': 'var(--font-mono)',
-        'font-size': '9',
-        textContent: 'O = Observation · X = Intervention · Δ ≠ Automatic Proof'
-      })
+      // Layer 1: Background frame & guide line
+      svgEl(doc, 'g', { class: 'hero-svg-bg' }, [
+        svgEl(doc, 'rect', {
+          x: '8',
+          y: '8',
+          width: '404',
+          height: '194',
+          rx: '14',
+          fill: 'var(--color-hero-canvas-bg)',
+          stroke: 'var(--color-border-default)',
+          'stroke-width': '1.2'
+        }),
+        svgEl(doc, 'line', {
+          x1: '24',
+          y1: '105',
+          x2: '396',
+          y2: '105',
+          stroke: 'var(--color-border-subtle)',
+          'stroke-dasharray': '4 4'
+        })
+      ]),
+      // Layer 2: Connector paths & rival threat vector (strictly below opaque nodes)
+      svgEl(doc, 'g', { class: 'hero-svg-connectors' }, [
+        svgEl(doc, 'path', {
+          d: 'M88 96 C118 70, 128 60, 156 60 H332',
+          fill: 'none',
+          stroke: 'var(--color-hero-connector-primary)',
+          'stroke-width': '2.2'
+        }),
+        svgEl(doc, 'path', {
+          d: 'M88 114 C118 140, 128 150, 156 150 H332',
+          fill: 'none',
+          stroke: 'var(--color-hero-connector-secondary)',
+          'stroke-width': '1.9',
+          'stroke-dasharray': '5 4'
+        }),
+        svgEl(doc, 'path', {
+          d: 'M254 18V36',
+          stroke: 'var(--color-status-conditional)',
+          'stroke-width': '1.8',
+          'stroke-dasharray': '3 2'
+        }),
+        svgEl(doc, 'polygon', {
+          points: '250,34 258,34 254,40',
+          fill: 'var(--color-status-conditional)'
+        })
+      ]),
+      // Layer 3: Opaque theme-responsive node shapes (masking connector lines cleanly)
+      svgEl(doc, 'g', { class: 'hero-svg-nodes' }, [
+        svgEl(doc, 'circle', {
+          cx: '64',
+          cy: '105',
+          r: '27',
+          'data-hero-node': 'assignment',
+          fill: 'var(--color-hero-node-r-bg)',
+          stroke: 'var(--color-hero-connector-primary)',
+          'stroke-width': '2'
+        }),
+        svgEl(doc, 'circle', {
+          cx: '176',
+          cy: '60',
+          r: '15',
+          'data-hero-node': 'O1',
+          fill: 'var(--color-surface-elevated)',
+          stroke: 'var(--color-border-strong)',
+          'stroke-width': '1.6'
+        }),
+        svgEl(doc, 'rect', {
+          x: '234',
+          y: '43',
+          width: '40',
+          height: '34',
+          rx: '8',
+          'data-hero-node': 'X',
+          fill: 'var(--color-hero-node-x-bg)',
+          stroke: 'var(--color-accent-secondary)',
+          'stroke-width': '2'
+        }),
+        svgEl(doc, 'circle', {
+          cx: '332',
+          cy: '60',
+          r: '15',
+          'data-hero-node': 'O2',
+          fill: 'var(--color-surface-elevated)',
+          stroke: 'var(--color-hero-connector-primary)',
+          'stroke-width': '2'
+        }),
+        svgEl(doc, 'circle', {
+          cx: '176',
+          cy: '150',
+          r: '15',
+          'data-hero-node': 'O3',
+          fill: 'var(--color-surface-elevated)',
+          stroke: 'var(--color-border-strong)',
+          'stroke-width': '1.6'
+        }),
+        svgEl(doc, 'circle', {
+          cx: '332',
+          cy: '150',
+          r: '15',
+          'data-hero-node': 'O4',
+          fill: 'var(--color-surface-elevated)',
+          stroke: 'var(--color-border-strong)',
+          'stroke-width': '1.6'
+        })
+      ]),
+      // Layer 4: Foreground node labels & schematic caption (strictly above nodes)
+      svgEl(doc, 'g', { class: 'hero-svg-labels' }, [
+        svgEl(doc, 'text', {
+          x: '64',
+          y: '109',
+          'text-anchor': 'middle',
+          fill: 'var(--color-hero-node-r-text)',
+          'font-family': 'var(--font-mono)',
+          'font-size': '11.5',
+          'font-weight': '700',
+          textContent: 'R / NR'
+        }),
+        svgEl(doc, 'text', {
+          x: '176',
+          y: '64',
+          'text-anchor': 'middle',
+          fill: 'var(--color-text-primary)',
+          'font-family': 'var(--font-mono)',
+          'font-size': '12',
+          'font-weight': '600',
+          textContent: 'O1'
+        }),
+        svgEl(doc, 'text', {
+          x: '254',
+          y: '65',
+          'text-anchor': 'middle',
+          fill: 'var(--color-hero-node-x-text)',
+          'font-family': 'var(--font-mono)',
+          'font-size': '14',
+          'font-weight': '700',
+          textContent: 'X'
+        }),
+        svgEl(doc, 'text', {
+          x: '332',
+          y: '64',
+          'text-anchor': 'middle',
+          fill: 'var(--color-text-primary)',
+          'font-family': 'var(--font-mono)',
+          'font-size': '12',
+          'font-weight': '600',
+          textContent: 'O2'
+        }),
+        svgEl(doc, 'text', {
+          x: '176',
+          y: '154',
+          'text-anchor': 'middle',
+          fill: 'var(--color-text-primary)',
+          'font-family': 'var(--font-mono)',
+          'font-size': '12',
+          'font-weight': '600',
+          textContent: 'O3'
+        }),
+        svgEl(doc, 'text', {
+          x: '332',
+          y: '154',
+          'text-anchor': 'middle',
+          fill: 'var(--color-text-primary)',
+          'font-family': 'var(--font-mono)',
+          'font-size': '12',
+          'font-weight': '600',
+          textContent: 'O4'
+        }),
+        svgEl(doc, 'text', {
+          x: '210',
+          y: '188',
+          'text-anchor': 'middle',
+          fill: 'var(--color-text-secondary)',
+          'font-family': 'var(--font-mono)',
+          'font-size': '10',
+          'font-weight': '500',
+          textContent: 'O = Observation · X = Intervention · Δ ≠ Automatic Proof'
+        })
+      ])
     ]
   );
 }

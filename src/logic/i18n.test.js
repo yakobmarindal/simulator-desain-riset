@@ -100,6 +100,8 @@ test('i18n manager supports fallback to id, missing keys, and creator metadata',
   assert.equal(i18n.t('theme.light'), 'Light — Warm Alabaster');
   assert.equal(i18n.t('ui.header.audioOff'), 'Sound: Off');
   assert.equal(i18n.t('ui.blueprint.printDocTitle'), 'RESEARCH DESIGN BLUEPRINT SHEET');
+  assert.equal(translate('ui.explorer.openDoiLink', 'id'), 'Buka tautan DOI ↗');
+  assert.equal(translate('ui.explorer.openDoiLink', 'en'), 'Open DOI link ↗');
 });
 
 test('all Commit #2 UI keys exist across ID and EN with non-empty values', () => {

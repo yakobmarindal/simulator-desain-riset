@@ -983,6 +983,7 @@ const idDictionary = {
       designAssumptionsHeading: 'Asumsi Pokok Desain',
       designContextNoteHeading: 'Catatan Konteks Metodologis',
       doiLinkLabel: 'Tautan DOI',
+      openDoiLink: 'Buka tautan DOI ↗',
       noDoiLabel: 'Sumber buku / tanpa DOI',
       legendHeading: 'Keterangan Simbol & Pemisahan Variabel',
       gapLabel: 'Tidak ada perlakuan pada jeda ini',

@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { registerHooks } from 'node:module';
 
 registerHooks({
@@ -1175,4 +1177,138 @@ test('motionFx: enforces conditional pointer/reduced-motion activation and idemp
   assert.equal(touchBtn.children[0].className, 'touch-ripple');
   fxCoarse.destroy();
   assert.equal(touchBtn.children.length, 0);
+});
+
+test('Commit #5 Hero SVG: strict 4-layer order, opaque solid node fills, and responsive theme tokens', () => {
+  const doc = createMockDocument();
+  const win = createMockWindow();
+  const controller = createAppController();
+  const explorer = createExplorerView({ documentObj: doc, windowObj: win, controller });
+
+  const heroSvg = findNodes(
+    explorer.element,
+    (n) => (n.tagName || '').toLowerCase() === 'svg' && (n.getAttribute('class') || '').includes('hero-svg')
+  )[0];
+  assert.ok(heroSvg, 'Hero SVG must be rendered');
+
+  const layerGroups = heroSvg.children.filter((c) => (c.tagName || '').toLowerCase() === 'g');
+  assert.deepEqual(
+    layerGroups.map((g) => g.getAttribute('class')),
+    ['hero-svg-bg', 'hero-svg-connectors', 'hero-svg-nodes', 'hero-svg-labels']
+  );
+
+  // Verify X and R/NR nodes use opaque theme tokens (never translucent *-soft tokens)
+  const nodesLayer = layerGroups[2];
+  const nodeX = findNodes(nodesLayer, (n) => n.getAttribute('data-hero-node') === 'X')[0];
+  const nodeR = findNodes(nodesLayer, (n) => n.getAttribute('data-hero-node') === 'assignment')[0];
+  const nodeO1 = findNodes(nodesLayer, (n) => n.getAttribute('data-hero-node') === 'O1')[0];
+  assert.ok(nodeX && nodeR && nodeO1);
+  assert.equal(nodeX.getAttribute('fill'), 'var(--color-hero-node-x-bg)');
+  assert.equal(nodeR.getAttribute('fill'), 'var(--color-hero-node-r-bg)');
+  assert.equal(nodeO1.getAttribute('fill'), 'var(--color-surface-elevated)');
+
+  // Verify zero hardcoded hex colors across all Hero SVG descendants
+  const allSvgDescendants = findNodes(heroSvg, () => true);
+  for (const node of allSvgDescendants) {
+    for (const attr of ['fill', 'stroke']) {
+      const val = node.getAttribute(attr);
+      if (val && val !== 'none') {
+        assert.equal(
+          /#[0-9a-fA-F]{3,8}/.test(val),
+          false,
+          `Hardcoded hex color ${val} found on Hero SVG <${node.tagName}> ${attr}`
+        );
+      }
+    }
+  }
+
+  // Verify labels layer includes R / NR, O1..O4, X, and caption
+  const labelsText = getAllText(layerGroups[3]);
+  for (const token of ['R / NR', 'O1', 'X', 'O2', 'O3', 'O4', 'O = Observation']) {
+    assert.ok(labelsText.includes(token), `Missing Hero SVG label: ${token}`);
+  }
+  explorer.destroy();
+});
+
+test('Commit #5 DOI References: preserves canonical ref.apa7 without duplicating DOI URL in ExplorerView & CaseStudioView', () => {
+  const doc = createMockDocument();
+  const win = createMockWindow();
+  const controller = createAppController();
+  controller.selectDesign('pretest-posttest-control');
+
+  const explorer = createExplorerView({ documentObj: doc, windowObj: win, controller });
+  const caseView = createCaseStudioView({ documentObj: doc, controller });
+
+  for (const [lang, expectedLabel] of [
+    ['id', 'Buka tautan DOI ↗'],
+    ['en', 'Open DOI link ↗']
+  ]) {
+    controller.setLanguage(lang);
+    explorer.update(controller.getState());
+    caseView.update(controller.getState());
+
+    for (const viewRoot of [explorer.element, caseView.element]) {
+      const refItems = findNodes(
+        viewRoot,
+        (n) => n.tagName === 'LI' && (n.className || '').includes('apa-ref-item')
+      );
+      let checkedWithDoi = 0;
+      let checkedWithoutDoi = 0;
+
+      for (const li of refItems) {
+        const links = findNodes(li, (n) => n.tagName === 'A');
+        const liText = getAllText(li);
+        if (links.length > 0) {
+          assert.equal(links.length, 1);
+          const link = links[0];
+          const href = link.getAttribute('href');
+          assert.ok(href && href.startsWith('https://doi.org/'));
+          assert.equal(link.getAttribute('target'), '_blank');
+          assert.equal(link.getAttribute('rel'), 'noopener noreferrer');
+          assert.ok((link.className || '').includes('apa-doi-link'));
+          assert.ok((link.className || '').includes('no-print'));
+          assert.equal(getAllText(link).trim(), expectedLabel);
+
+          // DOI URL must appear strictly ONCE in visible text (inside ref.apa7, never duplicated in anchor text)
+          const occurrences = liText.split(href).length - 1;
+          assert.equal(
+            occurrences,
+            1,
+            `Expected DOI URL ${href} once in visible text, found ${occurrences}`
+          );
+          checkedWithDoi += 1;
+        } else if (liText.includes('Rand McNally') || liText.includes('Houghton Mifflin')) {
+          // Non-DOI books must have zero anchor elements
+          assert.equal(links.length, 0);
+          checkedWithoutDoi += 1;
+        }
+      }
+      assert.ok(checkedWithDoi > 0, `Expected DOI references verified in ${lang}`);
+      assert.ok(checkedWithoutDoi > 0, `Expected non-DOI book references verified in ${lang}`);
+    }
+  }
+
+  explorer.destroy();
+  caseView.destroy();
+});
+
+test('Commit #5 Sticky Header & Print CSS: defines opaque fallback, enhanced Dark/Light glass opacity, and hides .apa-doi-link on print', () => {
+  const rootDir = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../..');
+  const tokensCss = fs.readFileSync(path.join(rootDir, 'src/styles/tokens.css'), 'utf8');
+  const mainCss = fs.readFileSync(path.join(rootDir, 'src/styles/main.css'), 'utf8');
+
+  assert.ok(tokensCss.includes('--color-header-bg: rgba(11, 16, 27, 0.88);'));
+  assert.ok(tokensCss.includes('--color-header-bg: rgba(248, 246, 241, 0.90);'));
+  assert.ok(tokensCss.includes('--color-header-bg-fallback: #0B101B;'));
+  assert.ok(tokensCss.includes('--color-header-bg-fallback: #F8F6F1;'));
+  assert.ok(tokensCss.includes('--color-hero-node-x-bg: #2B1F11;'));
+  assert.ok(tokensCss.includes('--color-hero-node-x-bg: #FEF3C7;'));
+  assert.ok(tokensCss.includes('--color-hero-node-x-bg: #FFFBEB;'));
+
+  assert.ok(mainCss.includes('background: var(--color-header-bg-fallback);'));
+  assert.ok(mainCss.includes('@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))'));
+  assert.ok(mainCss.includes('background: var(--color-header-bg);'));
+
+  const printBlock = mainCss.slice(mainCss.indexOf('@media print'));
+  assert.ok(printBlock.includes('.apa-doi-link'), '@media print must hide .apa-doi-link');
 });

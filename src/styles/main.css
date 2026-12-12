@@ -33,18 +33,14 @@ body {
   flex-direction: column;
 }
 
-/* Text contrast refinement for accent text links in both themes */
+/* Ambient background glow tokens per theme */
 :root,
 [data-theme="dark"] {
-  --color-accent-text: #7DD3FC;
-  --color-accent-amber-text: #FCD34D;
   --color-bg-glow-a: rgba(56, 189, 248, 0.09);
   --color-bg-glow-b: rgba(245, 158, 11, 0.06);
 }
 
 [data-theme="light"] {
-  --color-accent-text: #1E40AF;
-  --color-accent-amber-text: #92400E;
   --color-bg-glow-a: rgba(29, 78, 216, 0.06);
   --color-bg-glow-b: rgba(180, 83, 9, 0.05);
 }
@@ -137,11 +133,17 @@ button {
   position: sticky;
   top: 0;
   z-index: var(--elevation-sticky);
-  background: var(--color-surface-glass);
-  backdrop-filter: blur(var(--blur-md));
-  -webkit-backdrop-filter: blur(var(--blur-md));
+  background: var(--color-header-bg-fallback);
   border-bottom: 1px solid var(--color-border-subtle);
   box-shadow: var(--shadow-sm);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .studio-header {
+    background: var(--color-header-bg);
+    -webkit-backdrop-filter: blur(var(--blur-md));
+    backdrop-filter: blur(var(--blur-md));
+  }
 }
 
 .studio-header-inner {
@@ -959,11 +961,14 @@ button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   color: var(--color-accent-text);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  word-break: break-all;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: normal;
 }
 
 /* ==========================================================================
@@ -1376,9 +1381,16 @@ button {
   .studio-footer,
   .share-panel,
   .no-print,
+  .apa-doi-link,
   .blueprint-form-column,
   .blueprint-page-header {
     display: none !important;
+  }
+
+  .hero-visual,
+  .hero-svg {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 
   .studio-main {
