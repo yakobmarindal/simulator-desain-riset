@@ -388,7 +388,7 @@ export function createBlueprintView({
       ]),
 
       // 7. Eight Internal Validity Threats Table
-      el(documentObj, 'section', { className: 'print-section' }, [
+      el(documentObj, 'section', { className: 'print-section print-section-table' }, [
         el(documentObj, 'h3', {
           className: 'print-section-title',
           textContent: t('ui.blueprint.printThreatsSection')

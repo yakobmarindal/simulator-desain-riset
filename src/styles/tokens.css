@@ -54,9 +54,9 @@
   --blur-sm: 8px;
   --blur-md: 16px;
   --blur-lg: 24px;
-  --border-opacity-subtle: 0.1;
-  --border-opacity-default: 0.18;
-  --border-opacity-strong: 0.32;
+  --border-opacity-subtle: 0.24;
+  --border-opacity-default: 0.50;
+  --border-opacity-strong: 0.68;
 
   /* Elevation layers */
   --elevation-base: 0;
@@ -104,7 +104,7 @@
   --color-text-inverse: #0B101B;
 
   --color-border-subtle: rgba(148, 163, 184, var(--border-opacity-subtle));
-  --color-border-default: rgba(148, 163, 184, var(--border-opacity-default));
+  --color-border-default: rgba(148, 163, 184, 0.58);
   --color-border-strong: rgba(148, 163, 184, var(--border-opacity-strong));
 
   --focus-ring-color: #38BDF8;
@@ -113,15 +113,15 @@
   /* Categorical internal validity status tokens */
   --color-status-controlled: #34D399;
   --color-status-controlled-bg: rgba(16, 185, 129, 0.14);
-  --color-status-controlled-border: rgba(52, 211, 153, 0.38);
+  --color-status-controlled-border: rgba(52, 211, 153, 0.72);
 
   --color-status-conditional: #FBBF24;
   --color-status-conditional-bg: rgba(245, 158, 11, 0.14);
-  --color-status-conditional-border: rgba(251, 191, 36, 0.38);
+  --color-status-conditional-border: rgba(251, 191, 36, 0.70);
 
   --color-status-vulnerable: #FB7185;
   --color-status-vulnerable-bg: rgba(244, 63, 94, 0.14);
-  --color-status-vulnerable-border: rgba(251, 113, 133, 0.4);
+  --color-status-vulnerable-border: rgba(251, 113, 133, 0.74);
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.45);
@@ -161,16 +161,16 @@
 
   /* Categorical internal validity status tokens */
   --color-status-controlled: #047857;
-  --color-status-controlled-bg: rgba(4, 120, 87, 0.1);
-  --color-status-controlled-border: rgba(4, 120, 87, 0.34);
+  --color-status-controlled-bg: rgba(4, 120, 87, 0.08);
+  --color-status-controlled-border: rgba(4, 120, 87, 0.72);
 
-  --color-status-conditional: #B45309;
-  --color-status-conditional-bg: rgba(180, 83, 9, 0.1);
-  --color-status-conditional-border: rgba(180, 83, 9, 0.36);
+  --color-status-conditional: #92400E;
+  --color-status-conditional-bg: rgba(180, 83, 9, 0.08);
+  --color-status-conditional-border: rgba(146, 64, 14, 0.72);
 
   --color-status-vulnerable: #BE123C;
-  --color-status-vulnerable-bg: rgba(190, 18, 60, 0.1);
-  --color-status-vulnerable-border: rgba(190, 18, 60, 0.36);
+  --color-status-vulnerable-bg: rgba(190, 18, 60, 0.08);
+  --color-status-vulnerable-border: rgba(190, 18, 60, 0.72);
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.08);

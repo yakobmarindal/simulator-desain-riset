@@ -1008,6 +1008,12 @@ button {
   min-height: 40px;
 }
 
+.studio-input::placeholder,
+.studio-textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
 .studio-textarea {
   min-height: 92px;
   resize: vertical;
@@ -1188,6 +1194,10 @@ button {
   min-width: 0;
 }
 
+.print-section-table {
+  min-width: 0;
+}
+
 .print-section-title {
   font-family: var(--font-serif);
   font-size: var(--text-base);
@@ -1348,7 +1358,7 @@ button {
    ========================================================================== */
 @page {
   size: A4 portrait;
-  margin: 13mm 14mm;
+  margin: 10mm 12mm;
 }
 
 @media print {
@@ -1357,8 +1367,8 @@ button {
     background: #ffffff !important;
     background-image: none !important;
     color: #111827 !important;
-    font-size: 9.5pt;
-    line-height: 1.42;
+    font-size: 8.8pt;
+    line-height: 1.35;
   }
 
   .skip-link,
@@ -1387,13 +1397,34 @@ button {
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
-    gap: 8pt;
+    gap: 5pt;
+  }
+
+  .print-sheet-header {
+    padding-bottom: 4pt;
+  }
+
+  .print-doc-title {
+    font-size: 14pt;
   }
 
   .print-section {
     break-inside: avoid;
     page-break-inside: avoid;
-    gap: 4pt;
+    gap: 3pt;
+  }
+
+  .print-section.print-section-table {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .print-kv-grid {
+    gap: 3pt 10pt;
+  }
+
+  .print-kv-item {
+    font-size: 8.5pt;
   }
 
   .print-section-title,
@@ -1408,7 +1439,7 @@ button {
   .notation-svg-wrap {
     border: 1pt solid #9ca3af !important;
     background: #f8f6f1 !important;
-    padding: 6pt;
+    padding: 4pt;
     overflow: visible;
     break-inside: avoid;
   }
@@ -1416,14 +1447,25 @@ button {
   .notation-svg {
     min-width: 0;
     width: 100%;
+    max-height: 155pt;
+  }
+
+  .notation-legend {
+    padding-top: 3pt;
+    gap: 3pt 8pt;
+    font-size: 7.5pt;
   }
 
   .editorial-table {
-    font-size: 8.5pt;
+    font-size: 7.8pt;
   }
 
   .compare-table-wrap {
     overflow: visible;
+  }
+
+  .editorial-table thead {
+    display: table-header-group;
   }
 
   .editorial-table tr {
@@ -1433,28 +1475,36 @@ button {
 
   .editorial-table th,
   .editorial-table td {
-    padding: 4pt 5pt;
+    padding: 2.5pt 4pt;
     border-bottom: 0.75pt solid #d1d5db;
   }
 
   .status-chip {
     border-width: 0.75pt;
     padding: 1pt 4pt;
-    font-size: 7.5pt;
+    font-size: 7pt;
+  }
+
+  .apa-ref-list {
+    margin-top: 2pt;
+    gap: 2.5pt;
   }
 
   .apa-ref-item {
     background: #ffffff !important;
     border: 0.75pt solid #d1d5db !important;
-    padding: 4pt 6pt;
-    font-size: 8.5pt;
+    padding: 3pt 5pt;
+    font-size: 7.8pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .guard-banner {
     background: #f8f6f1 !important;
     border: 0.75pt solid #9ca3af !important;
     border-left: 3pt solid #b45309 !important;
-    font-size: 8.5pt;
-    padding: 5pt 8pt;
+    font-size: 7.8pt;
+    padding: 4pt 7pt;
+    break-inside: avoid;
   }
 }

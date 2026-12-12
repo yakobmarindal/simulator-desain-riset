@@ -6,62 +6,24 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
+const SRC_DIR = path.join(ROOT_DIR, 'src');
 
-const PRODUCTION_FILES = [
-  'index.html',
-  'vite.config.js',
-  'package.json',
-  'src/main.js',
-  'src/styles/tokens.css',
-  'src/styles/main.css',
-  'src/i18n/i18n.js',
-  'src/i18n/id.js',
-  'src/i18n/en.js',
-  'src/logic/references.js',
-  'src/logic/designCatalog.js',
-  'src/logic/validityEngine.js',
-  'src/logic/caseStudio.js',
-  'src/logic/blueprintSheet.js',
-  'src/logic/tactileAudio.js',
-  'src/logic/shareSimulator.js',
-  'src/logic/appController.js',
-  'src/components/domHelpers.js',
-  'src/components/motionFx.js',
-  'src/components/StudioHeader.js',
-  'src/components/StudioFooter.js',
-  'src/components/NotationCanvas.js',
-  'src/components/ExplorerView.js',
-  'src/components/CompareView.js',
-  'src/components/CaseStudioView.js',
-  'src/components/BlueprintView.js'
-];
-
-const PURE_LOGIC_FILES = [
-  'src/logic/references.js',
-  'src/logic/designCatalog.js',
-  'src/logic/validityEngine.js',
-  'src/logic/caseStudio.js',
-  'src/logic/blueprintSheet.js',
-  'src/logic/tactileAudio.js',
-  'src/logic/shareSimulator.js',
-  'src/logic/appController.js',
-  'src/i18n/i18n.js',
-  'src/i18n/id.js',
-  'src/i18n/en.js'
-];
-
-const UI_FILES = [
-  'src/main.js',
-  'src/components/domHelpers.js',
-  'src/components/motionFx.js',
-  'src/components/StudioHeader.js',
-  'src/components/StudioFooter.js',
-  'src/components/NotationCanvas.js',
-  'src/components/ExplorerView.js',
-  'src/components/CompareView.js',
-  'src/components/CaseStudioView.js',
-  'src/components/BlueprintView.js'
-];
+async function collectFiles(dir, { includeTests = false } = {}) {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  const results = [];
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...(await collectFiles(full, { includeTests })));
+    } else if (entry.isFile()) {
+      const isTest = entry.name.endsWith('.test.js');
+      if (includeTests || !isTest) {
+        results.push(path.relative(ROOT_DIR, full).replace(/\\/g, '/'));
+      }
+    }
+  }
+  return results.sort();
+}
 
 function stripComments(source, ext) {
   if (ext === '.html') {
@@ -78,7 +40,22 @@ function stripComments(source, ext) {
   return source;
 }
 
-test('zero-tracking audit: production files contain no persistent storage or network APIs', async () => {
+test('zero-tracking audit: dynamically covers every production file under src/, index.html, vite.config.js, and package.json', async () => {
+  const srcProductionFiles = await collectFiles(SRC_DIR, { includeTests: false });
+  const productionFiles = [
+    'index.html',
+    'vite.config.js',
+    'package.json',
+    ...srcProductionFiles
+  ];
+
+  // Ensure key directories are covered
+  assert.ok(productionFiles.some((f) => f === 'src/main.js'));
+  assert.ok(productionFiles.some((f) => f.startsWith('src/components/')));
+  assert.ok(productionFiles.some((f) => f.startsWith('src/styles/')));
+  assert.ok(productionFiles.some((f) => f.startsWith('src/logic/')));
+  assert.ok(productionFiles.some((f) => f.startsWith('src/i18n/')));
+
   const forbiddenStoragePatterns = [
     /\blocalStorage\b/,
     /\bsessionStorage\b/,
@@ -101,7 +78,7 @@ test('zero-tracking audit: production files contain no persistent storage or net
     /\bumami\b/i
   ];
 
-  for (const relPath of PRODUCTION_FILES) {
+  for (const relPath of productionFiles) {
     const absPath = path.join(ROOT_DIR, relPath);
     const raw = await fs.readFile(absPath, 'utf8');
     const stripped = stripComments(raw, path.extname(relPath));
@@ -124,21 +101,23 @@ test('zero-tracking audit: production files contain no persistent storage or net
   }
 });
 
-test('external resource audit: no external fonts, scripts, stylesheets, images, iframes, or CDNs', async () => {
+test('external resource audit: no external fonts, scripts, stylesheets, images, iframes, or CDNs across HTML and all CSS files', async () => {
   const indexHtml = stripComments(
     await fs.readFile(path.join(ROOT_DIR, 'index.html'), 'utf8'),
     '.html'
   );
-  const tokensCss = stripComments(
-    await fs.readFile(path.join(ROOT_DIR, 'src/styles/tokens.css'), 'utf8'),
-    '.css'
+  const cssFiles = (await collectFiles(path.join(SRC_DIR, 'styles'))).filter((f) =>
+    f.endsWith('.css')
   );
-  const mainCss = stripComments(
-    await fs.readFile(path.join(ROOT_DIR, 'src/styles/main.css'), 'utf8'),
-    '.css'
-  );
+  assert.ok(cssFiles.includes('src/styles/tokens.css'));
+  assert.ok(cssFiles.includes('src/styles/main.css'));
 
-  const combinedCss = tokensCss + '\n' + mainCss;
+  let combinedCss = '';
+  for (const cssRel of cssFiles) {
+    combinedCss +=
+      '\n' +
+      stripComments(await fs.readFile(path.join(ROOT_DIR, cssRel), 'utf8'), '.css');
+  }
 
   assert.equal(/https?:\/\/fonts\.googleapis\.com/i.test(indexHtml + combinedCss), false);
   assert.equal(/https?:\/\/fonts\.gstatic\.com/i.test(indexHtml + combinedCss), false);
@@ -152,8 +131,12 @@ test('external resource audit: no external fonts, scripts, stylesheets, images, 
   assert.equal(/url\(\s*['"]?https?:\/\//i.test(combinedCss), false);
 });
 
-test('UI and pure logic modules forbid innerHTML, outerHTML, insertAdjacentHTML, and document.write', async () => {
-  for (const relPath of [...PURE_LOGIC_FILES, ...UI_FILES]) {
+test('all production JS files forbid innerHTML, outerHTML, insertAdjacentHTML, and document.write', async () => {
+  const jsFiles = (await collectFiles(SRC_DIR, { includeTests: false })).filter((f) =>
+    f.endsWith('.js')
+  );
+
+  for (const relPath of jsFiles) {
     const raw = await fs.readFile(path.join(ROOT_DIR, relPath), 'utf8');
     const stripped = stripComments(raw, '.js');
 
@@ -172,8 +155,12 @@ test('UI and pure logic modules forbid innerHTML, outerHTML, insertAdjacentHTML,
   }
 });
 
-test('pure logic and i18n modules avoid browser globals on import', async () => {
-  for (const relPath of PURE_LOGIC_FILES) {
+test('pure logic and i18n modules avoid browser globals and restricted allowlist APIs', async () => {
+  const pureFiles = (await collectFiles(SRC_DIR, { includeTests: false })).filter(
+    (f) => f.startsWith('src/logic/') || f.startsWith('src/i18n/')
+  );
+
+  for (const relPath of pureFiles) {
     const raw = await fs.readFile(path.join(ROOT_DIR, relPath), 'utf8');
     const stripped = stripComments(raw, '.js');
 
@@ -192,16 +179,52 @@ test('pure logic and i18n modules avoid browser globals on import', async () => 
       false,
       `Direct global navigator access found in ${relPath}`
     );
+    assert.equal(
+      /\brequestAnimationFrame\b/.test(stripped),
+      false,
+      `requestAnimationFrame found in pure module ${relPath}`
+    );
+    assert.equal(
+      /\bmatchMedia\b/.test(stripped),
+      false,
+      `matchMedia found in pure module ${relPath}`
+    );
   }
 });
 
-test('UI modules gate audio, clipboard, share, and print behind explicit user interaction handlers', async () => {
+test('Share data isolation and explicit user-gesture gating for audio, clipboard, share, and print', async () => {
+  const shareFiles = ['src/logic/shareSimulator.js', 'src/components/StudioHeader.js'];
+  const privateFieldNames = [
+    'blueprintDraft',
+    'buildBlueprintSnapshot',
+    'studyTitle',
+    'independentVariable',
+    'dependentVariable',
+    'mitigationPlan',
+    'caseSelections'
+  ];
+
+  for (const relPath of shareFiles) {
+    const stripped = stripComments(
+      await fs.readFile(path.join(ROOT_DIR, relPath), 'utf8'),
+      '.js'
+    );
+    for (const privField of privateFieldNames) {
+      assert.equal(
+        new RegExp(`\\b${privField}\\b`).test(stripped),
+        false,
+        `Private field ${privField} referenced in ${relPath}`
+      );
+    }
+  }
+
   const headerSource = stripComments(
     await fs.readFile(path.join(ROOT_DIR, 'src/components/StudioHeader.js'), 'utf8'),
     '.js'
   );
-  assert.equal(/blueprintDraft/.test(headerSource), false);
-  assert.equal(/buildBlueprintSnapshot/.test(headerSource), false);
+  assert.match(headerSource, /copyBtn\.addEventListener\(\s*'click'/);
+  assert.match(headerSource, /nativeShareBtn\.addEventListener\(\s*'click'/);
+  assert.match(headerSource, /audioBtn\.addEventListener\(\s*'click'/);
 
   const blueprintSource = stripComments(
     await fs.readFile(path.join(ROOT_DIR, 'src/components/BlueprintView.js'), 'utf8'),

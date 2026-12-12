@@ -238,14 +238,14 @@ export function createNotationCanvas({
     );
     const hasAssignment = rows.some((row) => row.assignment !== null);
 
-    const leftLabelWidth = compact ? 112 : 172;
-    const assignmentWidth = hasAssignment ? 64 : 16;
+    const leftLabelWidth = compact ? 148 : 204;
+    const assignmentWidth = hasAssignment ? 62 : 16;
     const stepCount = maxStepIndex + 1;
-    const stepSpacing = stepCount > 6 ? 62 : compact ? 72 : 94;
-    const rowHeight = compact ? 52 : 62;
+    const stepSpacing = stepCount > 6 ? 60 : compact ? 70 : 90;
+    const rowHeight = compact ? 54 : 62;
     const topPad = 24;
     const svgWidth = Math.max(
-      460,
+      480,
       leftLabelWidth + assignmentWidth + stepCount * stepSpacing + 40
     );
     const svgHeight = topPad * 2 + rows.length * rowHeight;
@@ -275,18 +275,48 @@ export function createNotationCanvas({
           .join(' -> ')}`
       );
 
-      // Group label on the left
-      svgChildren.push(
-        svgEl(documentObj, 'text', {
-          x: '14',
-          y: String(cy + 4),
-          fill: textPrimary,
-          'font-family': 'var(--font-sans)',
-          'font-size': compact ? '11' : '12.5',
-          'font-weight': '600',
-          textContent: groupName
-        })
-      );
+      // Group label on the left (split long parenthetical labels onto 2 clean lines)
+      const parenIdx = groupName.indexOf(' (');
+      if (groupName.length > 22 && parenIdx > 0) {
+        const line1 = groupName.slice(0, parenIdx);
+        const line2 = groupName.slice(parenIdx + 1);
+        svgChildren.push(
+          svgEl(
+            documentObj,
+            'text',
+            {
+              x: '14',
+              y: String(cy - 3),
+              fill: textPrimary,
+              'font-family': 'var(--font-sans)',
+              'font-size': compact ? '10.5' : '12',
+              'font-weight': '600'
+            },
+            [
+              svgEl(documentObj, 'tspan', { x: '14', dy: '0', textContent: line1 }),
+              svgEl(documentObj, 'tspan', {
+                x: '14',
+                dy: '14',
+                'font-size': compact ? '9.5' : '11',
+                fill: textMuted,
+                textContent: line2
+              })
+            ]
+          )
+        );
+      } else {
+        svgChildren.push(
+          svgEl(documentObj, 'text', {
+            x: '14',
+            y: String(cy + 4),
+            fill: textPrimary,
+            'font-family': 'var(--font-sans)',
+            'font-size': compact ? '11' : '12.5',
+            'font-weight': '600',
+            textContent: groupName
+          })
+        );
+      }
 
       // Horizontal baseline track line
       const pathLen = Math.max(80, endX - (hasAssignment ? leftLabelWidth + 24 : startX));
