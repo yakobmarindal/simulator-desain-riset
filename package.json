@@ -1,0 +1,18 @@
+{
+  "name": "simulator-desain-riset",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulator Interaktif Desain Riset & Validitas Internal — fondasi metodologis client-side zero-tracking.",
+  "author": "Yakob Yenbiser Marindal",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

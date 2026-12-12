@@ -1,0 +1,245 @@
+/*
+ * Obsidian Editorial Studio — Design Tokens (Phase 1 Foundation)
+ * Visual tokens only: no UI component styles, no external fonts, no final layout.
+ */
+
+:root {
+  /* Local system font stacks (no external font downloads or CDNs) */
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Cambria, "Times New Roman", serif;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Typography scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  /* Line heights & tracking */
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
+
+  /* Spacing scale */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Radius tokens */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+
+  /* Glassmorphism blur & border opacity tokens */
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 24px;
+  --border-opacity-subtle: 0.1;
+  --border-opacity-default: 0.18;
+  --border-opacity-strong: 0.32;
+
+  /* Elevation layers */
+  --elevation-base: 0;
+  --elevation-raised: 10;
+  --elevation-sticky: 20;
+  --elevation-overlay: 30;
+  --elevation-modal: 40;
+
+  /* Focus ring geometry */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Motion & spring durations */
+  --duration-instant: 80ms;
+  --duration-fast: 150ms;
+  --duration-normal: 240ms;
+  --duration-slow: 380ms;
+  --duration-spring: 420ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+/* ==========================================================================
+   Theme 1: Default Dark Obsidian
+   ========================================================================== */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0B101B;
+  --color-surface: #111827;
+  --color-surface-elevated: #182235;
+  --color-surface-subtle: #0F1624;
+  --color-surface-glass: rgba(17, 24, 39, 0.72);
+
+  --color-accent-primary: #38BDF8;
+  --color-accent-primary-soft: rgba(56, 189, 248, 0.14);
+  --color-accent-secondary: #F59E0B;
+  --color-accent-secondary-soft: rgba(245, 158, 11, 0.14);
+
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+  --color-text-inverse: #0B101B;
+
+  --color-border-subtle: rgba(148, 163, 184, var(--border-opacity-subtle));
+  --color-border-default: rgba(148, 163, 184, var(--border-opacity-default));
+  --color-border-strong: rgba(148, 163, 184, var(--border-opacity-strong));
+
+  --focus-ring-color: #38BDF8;
+  --focus-ring: 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+
+  /* Categorical internal validity status tokens */
+  --color-status-controlled: #34D399;
+  --color-status-controlled-bg: rgba(16, 185, 129, 0.14);
+  --color-status-controlled-border: rgba(52, 211, 153, 0.38);
+
+  --color-status-conditional: #FBBF24;
+  --color-status-conditional-bg: rgba(245, 158, 11, 0.14);
+  --color-status-conditional-border: rgba(251, 191, 36, 0.38);
+
+  --color-status-vulnerable: #FB7185;
+  --color-status-vulnerable-bg: rgba(244, 63, 94, 0.14);
+  --color-status-vulnerable-border: rgba(251, 113, 133, 0.4);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.45);
+  --shadow-md: 0 8px 20px rgba(2, 6, 23, 0.52);
+  --shadow-lg: 0 18px 40px rgba(2, 6, 23, 0.65);
+  --shadow-glass: 0 12px 32px rgba(2, 6, 23, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================================
+   Theme 2: Light — Warm Alabaster
+   ========================================================================== */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #F8F6F1;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #F1EDE4;
+  --color-surface-subtle: #F3EFE7;
+  --color-surface-glass: rgba(255, 255, 255, 0.82);
+
+  --color-accent-primary: #1D4ED8;
+  --color-accent-primary-soft: rgba(29, 78, 216, 0.1);
+  --color-accent-secondary: #B45309;
+  --color-accent-secondary-soft: rgba(180, 83, 9, 0.11);
+
+  --color-text-primary: #1C1917;
+  --color-text-secondary: #44403C;
+  --color-text-muted: #57534E;
+  --color-text-inverse: #F8F6F1;
+
+  --color-border-subtle: rgba(28, 25, 23, var(--border-opacity-subtle));
+  --color-border-default: rgba(28, 25, 23, var(--border-opacity-default));
+  --color-border-strong: rgba(28, 25, 23, var(--border-opacity-strong));
+
+  --focus-ring-color: #1D4ED8;
+  --focus-ring: 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+
+  /* Categorical internal validity status tokens */
+  --color-status-controlled: #047857;
+  --color-status-controlled-bg: rgba(4, 120, 87, 0.1);
+  --color-status-controlled-border: rgba(4, 120, 87, 0.34);
+
+  --color-status-conditional: #B45309;
+  --color-status-conditional-bg: rgba(180, 83, 9, 0.1);
+  --color-status-conditional-border: rgba(180, 83, 9, 0.36);
+
+  --color-status-vulnerable: #BE123C;
+  --color-status-vulnerable-bg: rgba(190, 18, 60, 0.1);
+  --color-status-vulnerable-border: rgba(190, 18, 60, 0.36);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.08);
+  --shadow-md: 0 8px 20px rgba(28, 25, 23, 0.1);
+  --shadow-lg: 0 18px 36px rgba(28, 25, 23, 0.14);
+  --shadow-glass: 0 10px 28px rgba(28, 25, 23, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* ==========================================================================
+   Reduced Motion Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-spring: 0ms;
+  }
+}
+
+/* ==========================================================================
+   Print Token Overrides (Warm Alabaster Editorial Base, No Glassmorphism)
+   ========================================================================== */
+@media print {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    color-scheme: light;
+
+    --color-bg: #F8F6F1;
+    --color-surface: #FFFFFF;
+    --color-surface-elevated: #F1EDE4;
+    --color-surface-subtle: #F3EFE7;
+    --color-surface-glass: #FFFFFF;
+
+    --color-accent-primary: #1D4ED8;
+    --color-accent-primary-soft: rgba(29, 78, 216, 0.08);
+    --color-accent-secondary: #B45309;
+    --color-accent-secondary-soft: rgba(180, 83, 9, 0.08);
+
+    --color-text-primary: #111827;
+    --color-text-secondary: #374151;
+    --color-text-muted: #4B5563;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border-subtle: rgba(17, 24, 39, 0.16);
+    --color-border-default: rgba(17, 24, 39, 0.28);
+    --color-border-strong: rgba(17, 24, 39, 0.45);
+
+    --color-status-controlled: #065F46;
+    --color-status-controlled-bg: #ECFDF5;
+    --color-status-controlled-border: #065F46;
+
+    --color-status-conditional: #92400E;
+    --color-status-conditional-bg: #FFFBEB;
+    --color-status-conditional-border: #92400E;
+
+    --color-status-vulnerable: #9F1239;
+    --color-status-vulnerable-bg: #FFF1F2;
+    --color-status-vulnerable-border: #9F1239;
+
+    --blur-sm: 0px;
+    --blur-md: 0px;
+    --blur-lg: 0px;
+
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-glass: none;
+  }
+}
