@@ -1,21 +1,18 @@
-# STATUS — simulator-desain-riset (Fase 1 / Commit #1)
+# STATUS — simulator-desain-riset (Fase 2 / Commit #2)
 
-- **Produk**: Simulator Interaktif Desain Riset & Validitas Internal (`YM` — Yakob Yenbiser Marindal, MIT License).
-- **URL Target**: `https://simulator-desain-riset.netlify.app` (belum dideploy pada Fase 1).
-- **Teknologi**: HTML5, CSS3, Vanilla JS ES Modules, Vite `8.4.2` (satu-satunya `devDependency`), `node --test`, Web Audio API lokal.
-- **Visual Tokens (`src/styles/tokens.css`)**: Obsidian Editorial Studio — tema default Dark Obsidian (`#0B101B`, `#111827`, `#38BDF8`, `#F59E0B`), Light Warm Alabaster (`#F8F6F1`, `#1D4ED8`, `#B45309`), system font stacks (Editorial Serif, Geometric Sans, Monospace), `prefers-reduced-motion`, dan print tokens.
+- **Produk**: Simulator Interaktif Desain Riset & Validitas Internal (`YM` — Yakob Yenbiser Marindal, Psychology, UNIMUDA Sorong, MIT License).
+- **URL Target**: `https://simulator-desain-riset.netlify.app` (belum dideploy; Commit #2 hanya membangun antarmuka lokal).
+- **Fondasi Commit #1 (`22da85c`)**: Seluruh mesin logika murni (`designCatalog.js`, `validityEngine.js`, `caseStudio.js`, `blueprintSheet.js`, `references.js`, `tactileAudio.js`, `shareSimulator.js`, `appController.js`) tetap utuh tanpa pengubahan algoritma.
 
-## Fondasi Modul & Mesin Logika
-- **Referensi APA 7 (`src/logic/references.js`)**: 7 referensi kanonis beku (`campbell-1957` s.d. `appelbaum-2018`), `getReferencesByDesign`, `getAllReferences`.
-- **Katalog Desain & Ancaman (`src/logic/designCatalog.js`)**: 9 desain dalam 3 rumpun (`pre-experimental`, `quasi-experimental`, `true-experimental`), notasi Campbell–Stanley (`R/NR/X/O/gap`), 8 ancaman × 9 desain = 72 penilaian (`controlled`/`conditional`/`vulnerable`).
-- **Validity Engine (`src/logic/validityEngine.js`)**: `evaluateDesign`, `compareDesigns`, `computeControlSummary` (frekuensi kategoris murni, tanpa skor numerik).
-- **Case Studio (`src/logic/caseStudio.js`)**: 4 skenario kasus realistis dan `evaluateCaseChoice` (`optimal`/`acceptable`/`misaligned`).
-- **Blueprint Sheet (`src/logic/blueprintSheet.js`)**: State in-memory dengan `dependentVariable` terpisah dari `O` dan pembangun snapshot siap cetak.
-- **Audio & Share (`src/logic/tactileAudio.js`, `src/logic/shareSimulator.js`)**: Audio sintetis lokal (default `false`, 4 profil) dan Share zero-tracking terisolasi dari `blueprintSheet`.
-- **i18n & State (`src/i18n/*`, `src/logic/appController.js`, `src/main.js`)**: Kamus ID/EN paritas 100%, fallback `id`, controller state in-memory beku, dan bootstrap minimal tanpa UI Commit #2.
+## Antarmuka Flagship Obsidian Editorial Studio (Commit #2)
+- **Shell & Kontrol (`StudioHeader.js`, `StudioFooter.js`, `motionFx.js`)**: Header `sticky` glassmorphic dengan monogram `YM`, navigasi 4 ruang kerja, pengalih tema Dark Obsidian / Light Warm Alabaster, pengalih bahasa `ID`/`EN`, toggle audio (`Suara: Mati` default), panel Share non-modal (`#share-toggle-btn`, `#share-panel`, `Escape` restore focus), serta efek kursor kondisional (`pointer: fine`/`coarse`, `prefers-reduced-motion`).
+- **Ruang Kerja 1 (`ExplorerView.js`, `NotationCanvas.js`)**: Bento Grid editorial asimetris, Hero SVG lokal, filter 3 rumpun & 9 desain, kanvas notasi SVG kinetik `stroke-dashoffset`, tombol `Putar Alur Kausal` sesuai notasi aktual, ringkasan batang SVG 8 ancaman kategoris, grid 8 ancaman + panel analisis mendalam, serta referensi APA 7 bertautan DOI.
+- **Ruang Kerja 2–4 (`CompareView.js`, `CaseStudioView.js`, `BlueprintView.js`)**: Komparasi dua desain berdampingan, studio 4 kasus dengan transfer ke Eksplorator/Blueprint, serta formulir Lembar Rancangan in-memory + pratinjau cetak A4 (`@page { size: A4 portrait }`) lewat `window.print()`.
+- **Sistem Gaya & i18n (`src/styles/main.css`, `src/i18n/*`, `src/main.js`)**: Responsif `1280px`/`768px`/`375px`/`320px`, DOM/SVG murni (`createElement`/`createElementNS`, nol `innerHTML`), serta paritas kamus ID/EN 100%.
 
-## Verifikasi Aktual Fase 1
-- **`node --test`**: 10 berkas suite (`references`, `designCatalog`, `validityEngine`, `caseStudio`, `blueprintSheet`, `tactileAudio`, `shareSimulator`, `i18n`, `appController`, `privacy`), 42 test lulus, 0 gagal, 0 skipped, exit code `0`.
-- **`npm run build`**: Vite `8.4.2` mentransformasi 14 modul, exit code `0`, 0 error, 0 warning.
-- **Audit Privasi**: Zero-tracking, tanpa storage persisten, tanpa API jaringan, tanpa aset/font eksternal.
-- **Git & Ruang Lingkup**: Cabang `main`, Commit #1 fondasi Fase 1 (tanpa remote/push). UI flagship, diagram SVG kinetik, halaman interaktif, dan deployment disiapkan untuk Commit #2.
+## Verifikasi Aktual Commit #2
+- **`node --test`**: `47` test lulus, `0` gagal, `0` skipped, exit code `0` (termasuk `privacy.test.js`, `i18n.test.js`, `uiIntegration.test.js`).
+- **`npm run build`**: Vite `8.4.2` mentransformasi `26` modul, exit code `0`, `0` error, `0` warning.
+- **Browser & Responsif (`vite preview` @ `http://localhost:4173`)**: Terverifikasi di browser otomatis (`0` console error, HTTP `200`), seluruh kontrol & 4 ruang kerja berfungsi, bebas overflow pada `1280px`, `768px`, `375px`, dan `320px` (tabel lebar bergulir terwadahi di `.compare-table-wrap`).
+- **Keterbatasan**: Emulasi `page.emulateMedia('print')` dan `page.evaluate` tidak tersedia pada sandbox browser sehingga aturan `@media print` diverifikasi via inspeksi CSS terkompilasi & DOM `.blueprint-print-sheet`; ekspor PDF aktual mengandalkan dialog cetak peramban; 60 FPS tidak diukur dengan profiler frame-time.
+- **Git**: Cabang `main`, siap/tercatat sebagai Commit #2 tanpa `git push`.

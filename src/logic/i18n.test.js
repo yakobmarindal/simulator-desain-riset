@@ -98,4 +98,15 @@ test('i18n manager supports fallback to id, missing keys, and creator metadata',
   assert.equal(i18n.setLanguage('en'), 'en');
   assert.equal(i18n.t('theme.dark'), 'Dark Obsidian');
   assert.equal(i18n.t('theme.light'), 'Light — Warm Alabaster');
+  assert.equal(i18n.t('ui.header.audioOff'), 'Sound: Off');
+  assert.equal(i18n.t('ui.blueprint.printDocTitle'), 'RESEARCH DESIGN BLUEPRINT SHEET');
+});
+
+test('all Commit #2 UI keys exist across ID and EN with non-empty values', () => {
+  const uiKeys = getLeafKeys(DICTIONARIES.id).filter((k) => k.startsWith('ui.'));
+  assert.ok(uiKeys.length >= 120);
+  for (const key of uiKeys) {
+    assert.equal(hasKey(key, 'id'), true, `Missing ID ui key: ${key}`);
+    assert.equal(hasKey(key, 'en'), true, `Missing EN ui key: ${key}`);
+  }
 });
