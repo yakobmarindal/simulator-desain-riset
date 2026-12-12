@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "If you use this software, please cite it using the metadata from this file."
+title: "Simulator Interaktif Desain Riset & Validitas Internal"
+authors:
+  - family-names: "Marindal"
+    given-names: "Yakob Yenbiser"
+    affiliation: "Universitas Pendidikan Muhammadiyah (UNIMUDA) Sorong"
+    orcid: "https://orcid.org/0009-0004-2394-2559"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: "MIT"
+repository-code: "https://github.com/yakobmarindal/simulator-desain-riset"
+url: "https://simulator-desain-riset.netlify.app"
+abstract: "An interactive bilingual (ID/EN), client-side zero-tracking quantitative research methodology studio for exploring 9 experimental designs, Campbell-Stanley SVG notation, 8 internal validity threats, 4 field case scenarios, and printable A4 research design blueprints."
+keywords:
+  - "psychology"
+  - "research-methods"
+  - "experimental-design"
+  - "internal-validity"
+  - "zero-tracking"
+  - "open-science"
