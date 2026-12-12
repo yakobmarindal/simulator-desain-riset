@@ -1,20 +1,18 @@
-# STATUS — simulator-desain-riset (Fase 3 / Commit #3)
+# STATUS — simulator-desain-riset (Fase 4 / Commit #4)
 
-- **Produk**: Simulator Interaktif Desain Riset & Validitas Internal (`YM` — Yakob Yenbiser Marindal, Psychology, UNIMUDA Sorong, MIT License).
-- **Target URL**: `https://simulator-desain-riset.netlify.app` (belum dideploy; tidak ada `git push` pada Commit #3).
-- **Integritas Fondasi (`22da85c` / `d447c5a`)**: Mesin logika murni Commit #1 (`src/logic/designCatalog.js`, `validityEngine.js`, `caseStudio.js`, `blueprintSheet.js`, `references.js`, `tactileAudio.js`, `shareSimulator.js`, `appController.js`) beserta 7 referensi APA 7 dan kamus ID/EN tidak diubah.
+- **Identitas Proyek**: `simulator-desain-riset` — *Simulator Interaktif Desain Riset & Validitas Internal*, Project #3 ekosistem **YM** (`Yakob Yenbiser Marindal`, Psychology, UNIMUDA Sorong, MIT License).
+- **Baseline & Integritas Sebelumnya**: Dibangun di atas Commit #1 (`22da85c`), Commit #2 (`d447c5a`), dan Commit #3 (`2b75179`); seluruh mesin metodologi, komponen antarmuka, 7 referensi kanonis APA 7, konfigurasi build, dan pengujian tidak diubah pada Commit #4.
+- **Penambahan `README.md` (Commit #4)**: Dokumentasi portofolio lengkap meliputi ringkasan produk & batas etis-metodologis, posisi dalam ekosistem YM, sistem visual *Obsidian Editorial Studio*, 4 ruang kerja (9 desain, 8 ancaman, 4 studi kasus, Lembar Rancangan terpisah dari simbol `O`), arsitektur aktual, rekap QA & privasi terpisah menurut provenance, 4+1 keterbatasan terbuka, 7 referensi APA 7 verbatim dari `src/logic/references.js`, panduan lokal sesuai `package.json`, dan tautan [LICENSE](LICENSE).
 
-## Hasil Pengujian & Audit QA (Commit #3)
-- **Unit & Integration Tests (`node --test`)**: `54` lulus, `0` gagal, `0` skipped, exit `0` — mencakup perluasan `src/logic/uiIntegration.test.js` (Mock DOM untuk `StudioHeader`, `ExplorerView`, `NotationCanvas`, 8 ancaman, `CompareView`, 4 kasus `CaseStudioView`, `BlueprintView`, `motionFx`). Catatan: uji integrasi Node memakai Mock DOM, bukan peramban nyata.
-- **Audit Privasi (`src/logic/privacy.test.js`)**: Pemindaian dinamis seluruh berkas produksi (`src/`, `index.html`, `vite.config.js`, `package.json`) mengonfirmasi `0` `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`document.write`, `0` storage persisten, `0` network API otomatis, `0` aset eksternal, dan isolasi payload Share.
-- **Build Produksi (`npm run build`)**: Vite `8.4.2`, `26` modul terproses, exit `0`, `0` error, `0` warning; favicon SVG inline di `index.html` menutup galat 404 `/favicon.ico`.
-- **Runtime & Network CDP (`Chrome/158.0.8127.108 --headless=new` pada `dist/` via `vite preview`)**: `3` total request (`3` lokal `127.0.0.1:4175` + `data:`, `0` eksternal, `0` gagal), `0` console error, `0` uncaught exception.
-- **Responsive Matrix CDP**: `64/64` kombinasi lulus (`4` viewport × `4` ruang kerja × `2` kondisi Share × `2` tema): `0` horizontal overflow, `0` overlap kontrol interaktif; perbaikan SVG `NotationCanvas.js` mengatasi tumpang tindih label grup Solomon ke kotak `[R]`.
-- **Audit Kontras Numerik WCAG 2.1 AA (CDP)**:
-  - **Dark Obsidian**: `865/865` lulus (`0` gagal, `0` tidak terukur) — teks normal terendah `5.78:1` (`span.status-chip.status-vulnerable`), teks besar `16.19:1` (`h3.editorial-heading`), nonteks `3.17:1` (`textarea#share-preview-textarea`) setelah penguatan `--color-border-default` (`0.58`).
-  - **Light Warm Alabaster**: `865/865` lulus (`0` gagal, `0` tidak terukur) — teks normal terendah `4.80:1` (`span.status-chip.status-vulnerable`), teks besar `17.25:1` (`h1.hero-title`), nonteks `3.20:1` (`span.status-chip.status-controlled`) setelah penajaman token kondisional (`#92400E`) & gaya `::placeholder`.
-- **Interaksi E2E & Share (CDP + Isolasi)**: Tema, audio toggle, filter 9 desain, notasi klik/keyboard + `Putar Alur Kausal`, tukar Komparasi, 4 kasus & transfer draf terjaga, Escape focus restore, serta `navigator.clipboard.writeText`/`readText` aktual cocok dengan payload. Fallback `execCommand('copy')` membuat `<textarea readonly>` lalu membersihkannya (terbukti sukses penuh di mock; pada Chrome Headless terisolasi `execCommand` mengembalikan `false` dan memicu pesan fallback manual). `navigator.share` diuji lewat mock (bukan dialog native OS).
-- **Verifikasi Cetak PDF A4 (`Page.printToPDF`)**: Keempat skenario (ID/Dark+Share, EN/Dark+Share, ID/Light+Solomon, EN/Light+ITS) menghasilkan masing-masing `2` halaman A4 portrait (`594.96 × 841.92 pt`), `0` halaman kosong, `0` kebocoran UI global; ekstraksi teks `ToUnicode` CMap & inspeksi visual per halaman mengonfirmasi judul, variabel, diagram SVG, tabel 8 ancaman, mitigasi, dan seluruh referensi relevan tercetak utuh.
+## Verifikasi Ulang Commit #4 & Rekaman Audit Commit #3
+- **Uji Ulang Commit #4 (`node --test`)**: `54/54` lulus, `0` gagal, `0` skipped lintas `11` berkas `*.test.js` (`suites 0` pada output runner; `uiIntegration.test.js` memakai Mock DOM anti-`innerHTML`).
+- **Build Ulang Commit #4 (`npm run build`)**: Vite `8.4.2`, `26` modul ditransformasi, exit `0`, `0` warning, `0` error.
+- **Audit Historis Commit #3 (`2b75179`, belum diulang pada Commit #4 karena kode aplikasi tetap identik)**:
+  - **Kontras WCAG 2.1 AA (CDP)**: Dark Obsidian `865/865` lulus (normal min `5.78:1`, besar min `16.19:1`, nonteks min `3.17:1`); Light Warm Alabaster `865/865` lulus (normal min `4.80:1`, besar min `17.25:1`, nonteks min `3.20:1`).
+  - **Responsif & Runtime CDP (`Chrome/158.0.8127.108`)**: `64/64` kombinasi viewport/ruang kerja/Share/tema lulus (`0` overflow/overlap); `3` request lokal, `0` external request, `0` failed request, `0` console error, `0` exception.
+  - **Cetak PDF A4 (`Page.printToPDF`)**: `4/4` skenario masing-masing tepat `2` halaman A4 portrait (`594.96 × 841.92 pt`), `0` halaman kosong, `0` kebocoran UI global.
 
-## Keterbatasan
-- Pemutaran audio Web Audio API pada mode aktif tidak dapat diverifikasi audibilitas fisiknya di Chrome Headless; `navigator.share` menggunakan mock; belum ada profiling FPS GPU aktual dan aplikasi belum dideploy.
+## Status Sinkronisasi & Rilis
+- `README.md` dan `STATUS.md` telah disinkronkan; hanya dua berkas dokumentasi tersebut yang berubah pada Commit #4.
+- Sumber lokal siap disinkronkan ke GitHub dan Netlify pada tahap rilis pengguna, namun **`git push` dan deployment publik ke `https://simulator-desain-riset.netlify.app` belum dilakukan**.
+- **Keterbatasan Terbuka**: Audibilitas fisik Web Audio di headless, dialog native OS Web Share (diuji via mock), `execCommand('copy')` yang mengembalikan `false` pada Chrome Headless terisolasi, serta belum tersedianya profiler 60 FPS tetap dicatat terbuka.
